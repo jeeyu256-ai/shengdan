@@ -509,12 +509,14 @@ const pointVert = [
   '  float vis = 1.0;',
   '  float edge = 0.0;',
   '  if (uGrowOn > 0.5) {',
-  '    vis = clamp((uGrowY - position.y) / 0.55, 0.0, 1.0);',
-  '    edge = clamp(1.0 - abs(uGrowY - position.y) / 0.38, 0.0, 1.0);',
+  '    float gy = position.y + aPhase * 0.55;',
+  '    vis = clamp((uGrowY - gy) / 0.95, 0.0, 1.0);',
+  '    edge = clamp(1.0 - abs(uGrowY - gy) / 0.55, 0.0, 1.0);',
+  '    p.y += edge * 0.045;',
   '  }',
   '',
   '  gl_PointSize = aSize * uScale * tw * (0.5 + 0.5 * vis) * (1.0 + edge * 2.2) / max(-mv.z, 0.5);',
-  '  vColor = aColor * (1.0 + edge * 1.8);',
+  '  vColor = aColor * (1.0 + edge * 1.7);',
   '  vAlpha = (0.30 + 0.70 * tw) * vis + edge * 0.85;',
   '}'
 ].join('\n');
@@ -607,7 +609,7 @@ treeGeo.setAttribute('aSize', new THREE.BufferAttribute(siz, 1));
 treeGeo.setAttribute('aPhase', new THREE.BufferAttribute(pha, 1));
 
 const treeMat = makePointMaterial(true);
-treeMat.uniforms.uGrowY.value = TREE.y0 - 0.35;
+treeMat.uniforms.uGrowY.value = TREE.y0 - 0.45;
 const treePoints = new THREE.Points(treeGeo, treeMat);
 treePoints.frustumCulled = false;
 scene.add(treePoints);
@@ -1648,7 +1650,8 @@ updatePointScale();
    ============================================================ */
 /* ---- 入场动画时间轴 ---- */
 let introT0 = 0;   // 首帧才启动，避免加载耗时吃掉动画
-const T_TREE = 2.4;   // 树自下而上生长
+const T_DELAY = 0.15; // 起手静场，树从底部冒芽前留白
+const T_TREE = 3.0;   // 树自下而上生长
 const T_RIB = 2.2;    // 光带自下而上环绕
 
 function easeOutBack(p) {
@@ -1671,22 +1674,22 @@ function animate() {
   if (!introT0) introT0 = performance.now();
   const it = (performance.now() - introT0) / 1000;
 
-  // 1) 树：自下而上生长
-  const treeP = Math.min(it / T_TREE, 1);
+  // 1) 树：从底部冒芽，自下而上生长
+  const treeP = clamp((it - T_DELAY) / T_TREE, 0, 1);
   if (treeP < 1) {
-    const ease = 1 - Math.pow(1 - treeP, 1.7);
-    treeMat.uniforms.uGrowY.value = (TREE.y0 - 0.35) + (TREE.h + 1.15) * ease;
+    const ease = Math.pow(treeP, 0.85);   // 匀速偏快，树梢自然收住
+    treeMat.uniforms.uGrowY.value = (TREE.y0 - 0.45) + (TREE.h + 1.3) * ease;
   } else if (treeMat.uniforms.uGrowOn.value > 0) {
     treeMat.uniforms.uGrowOn.value = 0;
     wishPulse = Math.max(wishPulse, 0.85);
   }
 
-  // 2) 树顶的星：生长到顶部时点亮
-  const starP = clamp((it - T_TREE * 0.72) / 0.6, 0, 1);
+  // 2) 树顶的星：树梢长到位的那一刻点亮
+  const starP = clamp((it - (T_DELAY + T_TREE * 0.94)) / 0.7, 0, 1);
   starGroup.scale.setScalar(starP <= 0 ? 0.0001 : easeOutBack(starP));
 
-  // 4) 光带：长完之后自下而上环绕出现
-  const ribP = clamp((it - (T_TREE + 0.45)) / T_RIB, 0, 1);
+  // 4) 光带：树长完之后自下而上环绕出现
+  const ribP = clamp((it - (T_DELAY + T_TREE + 0.25)) / T_RIB, 0, 1);
   const ribReveal = ribP > 0 ? ribP * ribP * (3 - 2 * ribP) : 0;
   if (ribP > 0) {
     ribbonCore.visible = true;

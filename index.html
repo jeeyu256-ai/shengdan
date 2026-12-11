@@ -87,29 +87,37 @@
 
   .ctrl{
     position:fixed; right: clamp(14px, 2.6vw, 40px); top:50%; transform:translateY(-50%);
-    z-index:6; display:flex; flex-direction:column; gap:10px; align-items:flex-end;
+    z-index:6; display:flex; flex-direction:column; gap:12px; align-items:center;
   }
+  /* 右侧控制：圆形图标按钮，配色固定，不随主题变化 */
   .ctrl button{
     -webkit-appearance:none; appearance:none; cursor:pointer;
-    font-family:inherit; font-size:12px; letter-spacing:.14em;
-    color:var(--c-btn-text);
-    padding:9px 15px;
-    border-radius:999px;
-    border:1px solid var(--c-btn-border);
-    background:var(--c-btn-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    transition: color .35s, border-color .35s, background .35s, box-shadow .35s, transform .2s;
-    white-space:nowrap;
+    width:47px; height:47px; padding:0;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:50%;
+    color:rgba(240,244,248,.64);
+    border:1px solid rgba(255,255,255,.17);
+    background:
+      radial-gradient(120% 120% at 30% 20%, rgba(255,255,255,.15), rgba(255,255,255,.05) 58%, rgba(255,255,255,.02) 100%);
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 5px 16px rgba(0,0,0,.30);
+    transition: color .3s, background .3s, border-color .3s, box-shadow .3s, transform .22s;
   }
-  .ctrl button:hover{ color:var(--c-btn-text-hover); border-color:var(--c-accent-mid); transform:translateX(-2px); }
+  .ctrl button svg{ width:20px; height:20px; display:block; }
+  .ctrl button:hover{
+    color:#ffffff;
+    border-color:rgba(255,255,255,.34);
+    transform:translateY(-1px);
+  }
+  .ctrl button:active{ transform:scale(.93); }
   .ctrl button.on{
-    color:var(--c-btn-on-text);
-    background:linear-gradient(180deg,var(--c-btn-on-from),var(--c-btn-on-to));
-    border-color:rgba(255,255,255,.72);
-    box-shadow:0 0 18px var(--c-btn-on-ring), inset 0 1px 0 rgba(255,255,255,.5);
+    color:#0f1418;
+    border-color:rgba(255,255,255,.92);
+    background:
+      radial-gradient(120% 120% at 32% 20%, #ffffff 0%, #e6ecf1 55%, #c9d3dc 100%);
+    box-shadow: 0 0 22px rgba(255,255,255,.26), inset 0 1px 0 rgba(255,255,255,.95), 0 5px 16px rgba(0,0,0,.32);
   }
-  .ctrl button:active{ transform:scale(.96); }
 
   /* ---- 配色切换 ---- */
   .theme{
@@ -120,24 +128,26 @@
     -webkit-appearance:none; appearance:none; cursor:pointer; font-family:inherit;
     display:inline-flex; align-items:center; gap:7px;
     font-size:11px; letter-spacing:.12em;
-    color:var(--c-btn-text);
+    color:rgba(240,244,248,.64);
     padding:7px 13px; border-radius:999px;
-    border:1px solid var(--c-btn-border);
-    background:var(--c-btn-bg);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    transition: color .35s, border-color .35s, background .35s, box-shadow .35s, transform .2s;
+    border:1px solid rgba(255,255,255,.17);
+    background:
+      radial-gradient(120% 120% at 30% 20%, rgba(255,255,255,.15), rgba(255,255,255,.05) 58%, rgba(255,255,255,.02) 100%);
+    backdrop-filter: blur(10px) saturate(120%); -webkit-backdrop-filter: blur(10px) saturate(120%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 4px 14px rgba(0,0,0,.24);
+    transition: color .3s, border-color .3s, background .3s, box-shadow .3s, transform .2s;
     white-space:nowrap;
   }
-  .theme button:hover{ color:var(--c-btn-text-hover); border-color:var(--c-accent-mid); }
+  .theme button:hover{ color:#ffffff; border-color:rgba(255,255,255,.34); }
   .theme button i{
     width:10px; height:10px; border-radius:50%; display:block;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.28);
   }
   .theme button.on{
-    color:var(--c-btn-on-text);
-    background:linear-gradient(180deg,var(--c-btn-on-from),var(--c-btn-on-to));
-    border-color:rgba(255,255,255,.72);
-    box-shadow:0 0 18px var(--c-btn-on-ring), inset 0 1px 0 rgba(255,255,255,.5);
+    color:#0f1418;
+    border-color:rgba(255,255,255,.92);
+    background: radial-gradient(120% 120% at 32% 20%, #ffffff 0%, #e6ecf1 55%, #c9d3dc 100%);
+    box-shadow: 0 0 20px rgba(255,255,255,.24), inset 0 1px 0 rgba(255,255,255,.95), 0 4px 14px rgba(0,0,0,.26);
   }
   .theme button.on i{ box-shadow: 0 0 0 1px rgba(0,0,0,.16); }
   .theme button[data-theme="gold"] i{ background:linear-gradient(135deg,#fff3d0,#d8a341); }
@@ -167,7 +177,9 @@
 
   @media (max-width: 720px){
     .ctrl{ right:12px; gap:8px; top:12vh; transform:none; }
-    .ctrl button{ font-size:11px; padding:8px 12px; letter-spacing:.08em; }
+    .ctrl{ gap:9px; }
+    .ctrl button{ width:42px; height:42px; }
+    .ctrl button svg{ width:18px; height:18px; }
     .theme{ left:12px; top:12vh; gap:6px; }
     .theme button{ font-size:10px; padding:6px 10px; letter-spacing:.06em; gap:5px; }
     .theme button i{ width:8px; height:8px; }
@@ -192,13 +204,30 @@
   <button data-theme="blue"><i></i>冰川蓝</button>
 </div>
 
-<div class="hint" id="hint">拖动旋转　滚轮缩放　点击礼物与星星</div>
+<div class="hint" id="hint">拖动旋转　滚轮缩放　点击顶星许愿</div>
 
 <div class="ctrl">
-  <button id="btnSpin" class="on">自动旋转</button>
-  <button id="btnSnow" class="on">飘　雪</button>
-  <button id="btnMusic" class="on">音　乐</button>
-  <button id="btnWish">许　愿</button>
+  <button id="btnSpin" class="on" title="自动旋转" aria-label="自动旋转">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.4 12a8.4 8.4 0 1 1-2.46-5.94"/><path d="M20.6 4.3v4.5h-4.5"/>
+    </svg>
+  </button>
+  <button id="btnSnow" class="on" title="飘雪" aria-label="飘雪">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2.8v18.4"/><path d="M4.1 7.4l15.8 9.2"/><path d="M19.9 7.4L4.1 16.6"/>
+      <path d="M9.6 5.1L12 7.2l2.4-2.1"/><path d="M9.6 18.9L12 16.8l2.4 2.1"/>
+    </svg>
+  </button>
+  <button id="btnMusic" class="on" title="音乐" aria-label="音乐">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.3 17.3V6.6l9-2.1v10.5"/><circle cx="6.8" cy="18" r="2.5"/><circle cx="15.8" cy="15.3" r="2.5"/>
+    </svg>
+  </button>
+  <button id="btnWish" title="许愿" aria-label="许愿">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.4l2.62 5.36 5.88.86-4.25 4.14 1 5.86L12 16.9l-5.25 2.72 1-5.86L3.5 9.62l5.88-.86z"/>
+    </svg>
+  </button>
 </div>
 
 <div class="foot">

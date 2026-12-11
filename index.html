@@ -270,6 +270,7 @@ const PALETTES = {
     },
     balls: { a: 0xffdda6, aEm: 0xffab4e, b: 0xff3a40, bEm: 0xe0201f, star: 0xfff4d8, starEm: 0xffcc78 },
     lights: { amb: 0x5a2320, ambI: 0.7, key: 0xffd7a4, keyI: 1.0, rim: 0xff8a5a, rimI: 0.7, starC: 0xffc274, starI: 34, baseC: 0xff8f45, baseI: 7 },
+    glow: { emissive: 2.4, halo: 0.95, flare: 0.70, beam: 0.30 },
     snow: 0xffeedd,
     floor: [[0, 'rgba(255,196,120,0.95)'], [0.18, 'rgba(255,150,70,0.42)'], [0.45, 'rgba(220,90,40,0.12)'], [1, 'rgba(120,20,10,0)']],
     bloom: 0.55, exposure: 0.92
@@ -287,12 +288,12 @@ const PALETTES = {
       btnOnRing: 'rgba(214,231,246,.4)',
       toast: '#f5faff', toastGlow: 'rgba(186,214,240,.62)'
     },
-    bgStops: [[0, '#2f3942'], [0.24, '#1d242b'], [0.55, '#0f1418'], [1, '#05070a']],
-    envStops: [[0, '#0f151a'], [0.28, '#3c4752'], [0.46, '#91a0ae'], [0.52, '#2b333b'], [0.8, '#0d1114'], [1, '#05070a']],
+    bgStops: [[0, '#26384c'], [0.24, '#1a2736'], [0.55, '#0e1822'], [1, '#070c13']],
+    envStops: [[0, '#0e151c'], [0.28, '#37434f'], [0.46, '#8697a6'], [0.52, '#293440'], [0.8, '#0c1218'], [1, '#05080c']],
     envSpot1: ['rgba(255,255,255,1)', 'rgba(229,240,250,0.5)', 'rgba(180,200,220,0)'],
     envSpot2: ['rgba(150,172,195,0.35)', 'rgba(150,172,195,0)'],
-    tree: [0x6c7885, 0xdae4ec, 0xffffff],
-    ribbon: [0xeff7ff, 0xbcd4e8],
+    tree: [0x59646f, 0xb6c1cd, 0xe6eef6],
+    ribbon: [0xe6f0fa, 0xaec7dc],
     spark: [1.0, 1.0, 1.0],
     dust: [0.86, 0.93, 1.0],
     star: {
@@ -303,9 +304,10 @@ const PALETTES = {
     },
     balls: { a: 0xf4f8fc, aEm: 0xcfe1ef, b: 0xe3edf5, bEm: 0xa8bdcd, star: 0xffffff, starEm: 0xdfeefb },
     lights: { amb: 0x33424f, ambI: 0.85, key: 0xf0f7ff, keyI: 1.05, rim: 0xa8c8e0, rimI: 0.62, starC: 0xe2f0ff, starI: 30, baseC: 0xaac6dd, baseI: 6.5 },
+    glow: { emissive: 1.55, halo: 0.72, flare: 0.50, beam: 0.22 },
     snow: 0xffffff,
-    floor: [[0, 'rgba(240,248,255,0.9)'], [0.18, 'rgba(200,220,238,0.38)'], [0.45, 'rgba(140,170,195,0.12)'], [1, 'rgba(80,105,130,0)']],
-    bloom: 0.5, exposure: 1.0
+    floor: [[0, 'rgba(232,242,252,0.85)'], [0.18, 'rgba(190,212,232,0.34)'], [0.45, 'rgba(130,162,190,0.11)'], [1, 'rgba(70,95,120,0)']],
+    bloom: 0.40, exposure: 0.90
   },
   blue: {
     label: '冰川蓝', cssBg: '#01060c',
@@ -320,8 +322,8 @@ const PALETTES = {
       btnOnRing: 'rgba(120,190,255,.42)',
       toast: '#e3f4ff', toastGlow: 'rgba(120,190,255,.62)'
     },
-    bgStops: [[0, '#0e3a5f'], [0.24, '#0a2540'], [0.55, '#05172a'], [1, '#01060c']],
-    envStops: [[0, '#04121f'], [0.28, '#0c3a5e'], [0.46, '#3f92c8'], [0.52, '#0a2c46'], [0.8, '#04121c'], [1, '#01050a']],
+    bgStops: [[0, '#155081'], [0.24, '#0f3a62'], [0.55, '#082441'], [1, '#02101d']],
+    envStops: [[0, '#05182b'], [0.28, '#10456f'], [0.46, '#4aa0d8'], [0.52, '#0c3654'], [0.8, '#041a2a'], [1, '#01070d']],
     envSpot1: ['rgba(236,249,255,1)', 'rgba(150,212,255,0.5)', 'rgba(80,150,255,0)'],
     envSpot2: ['rgba(120,172,220,0.35)', 'rgba(120,172,220,0)'],
     tree: [0x0d3f74, 0x3f9ae0, 0xeaf6ff],
@@ -336,6 +338,7 @@ const PALETTES = {
     },
     balls: { a: 0xc4e6ff, aEm: 0x5aa8e6, b: 0x2f6fd0, bEm: 0x1f4fa8, star: 0xeaf7ff, starEm: 0x8ecfff },
     lights: { amb: 0x123350, ambI: 0.8, key: 0xd0e8ff, keyI: 1.0, rim: 0x4f9fe0, rimI: 0.72, starC: 0x7fc8ff, starI: 32, baseC: 0x3f8fd0, baseI: 7 },
+    glow: { emissive: 2.2, halo: 0.90, flare: 0.68, beam: 0.30 },
     snow: 0xdff0ff,
     floor: [[0, 'rgba(150,215,255,0.9)'], [0.18, 'rgba(90,170,240,0.38)'], [0.45, 'rgba(40,100,170,0.12)'], [1, 'rgba(10,40,80,0)']],
     bloom: 0.6, exposure: 0.95
@@ -758,7 +761,7 @@ const starMesh = new THREE.Mesh(
   starGeo,
   new THREE.MeshStandardMaterial({
     color: P.star.color, metalness: 0.92, roughness: 0.22,
-    emissive: P.star.emissive, emissiveIntensity: 2.4
+    emissive: P.star.emissive, emissiveIntensity: P.glow.emissive
   })
 );
 starGroup.add(starMesh);
@@ -770,7 +773,7 @@ let haloTex = haloTexture(P);
 
 const starHalo = new THREE.Sprite(new THREE.SpriteMaterial({
   map: haloTex, transparent: true, blending: THREE.AdditiveBlending,
-  depthWrite: false, opacity: 0.95
+  depthWrite: false, opacity: P.glow.halo
 }));
 starHalo.scale.set(2.4, 2.4, 1);
 starGroup.add(starHalo);
@@ -810,7 +813,7 @@ function flareTexture(pal) {
 }
 const starFlare = new THREE.Sprite(new THREE.SpriteMaterial({
   map: flareTexture(P), transparent: true, blending: THREE.AdditiveBlending,
-  depthWrite: false, opacity: 0.7
+  depthWrite: false, opacity: P.glow.flare
 }));
 starFlare.scale.set(4.2, 4.2, 1);
 starGroup.add(starFlare);
@@ -840,7 +843,7 @@ function beamTexture(pal) {
 }
 const starBeam = new THREE.Sprite(new THREE.SpriteMaterial({
   map: beamTexture(P), transparent: true, blending: THREE.AdditiveBlending,
-  depthWrite: false, opacity: 0.3
+  depthWrite: false, opacity: P.glow.beam
 }));
 starBeam.scale.set(1.0, 3.0, 1);
 starBeam.position.y = -1.55;
@@ -1493,6 +1496,10 @@ function applyTheme(key, silent) {
   /* 顶星与它的光晕 / 星芒 / 光柱 */
   starMesh.material.color.setHex(pal.star.color);
   starMesh.material.emissive.setHex(pal.star.emissive);
+  starMesh.material.emissiveIntensity = pal.glow.emissive;
+  starHalo.material.opacity = pal.glow.halo;
+  starFlare.material.opacity = pal.glow.flare;
+  starBeam.material.opacity = pal.glow.beam;
 
   const oldHalo = haloTex;
   haloTex = haloTexture(pal);
